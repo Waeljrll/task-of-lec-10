@@ -1,0 +1,77 @@
+DROP DATABASE school_system;
+CREATE DATABASE school_system;
+USE school_system;
+
+
+
+create TABLE Students  (
+	student_id int(11) AUTO_INCREMENT PRIMARY KEY ,
+	name VARCHAR(255) NOT NULL,
+	email VARCHAR(255) UNIQUE,
+	phone CHAR(15),
+	level INT
+
+);
+create TABLE  Instructors (
+	instructor_id int(11) AUTO_INCREMENT PRIMARY KEY,
+	name VARCHAR(255),
+	EMAIL VARCHAR(255),
+	phone CHAR(15)
+
+);
+CREATE TABLE Courses (
+    course_id INT(11) AUTO_INCREMENT PRIMARY KEY,
+    course_code VARCHAR(255) NOT NULL UNIQUE,
+    course_name VARCHAR(255) NOT NULL,
+    course_description TEXT,
+    create_at TIMESTAMP 
+);
+
+CREATE TABLE enrollments (
+    enrollment_id INT(11) AUTO_INCREMENT PRIMARY KEY,
+    student_id INT NOT NULL,
+    course_id INT NOT NULL,
+    FOREIGN KEY (student_id) REFERENCES students(student_id),
+    FOREIGN KEY (course_id) REFERENCES courses(course_id)
+);
+
+
+INSERT INTO Students (name, email, phone, level)
+VALUES
+('Ahmed Ali', 'ahmed.ali@gmail.com', '01012345678', 1),
+('Sara Mahmoud', 'sara.mh@gmail.com', '01098765432', 2),
+('Omar Hassan', 'omar.hs@gmail.com', '01122334455', 1),
+('Mona Ibrahim', 'mona.ib@gmail.com', '01233445566', 3),
+('Youssef Said', 'youssef.sd@gmail.com', '01055667788', 2);
+
+
+INSERT INTO Instructors (name, email, phone)
+VALUES
+('Khaled Fathy', 'khaled.fathy@school.com', '01011122233'),
+('Nadia Hussein', 'nadia.hussein@school.com', '01044455566'),
+('Tamer Saad', 'tamer.saad@school.com', '01299988877');
+
+
+INSERT INTO Courses (course_code, course_name, course_description, create_at)
+VALUES
+('CS101', 'Introduction to Programming', 'Basics of programming and algorithms.', NOW()),
+('CS201', 'Database Systems', 'Fundamentals of database design and SQL.', NOW()),
+('NT101', 'Network Fundamentals', 'Introduction to computer networks.', NOW()),
+('WD301', 'Web Development', 'Frontend and backend web technologies.', NOW());
+
+INSERT INTO enrollments (student_id, course_id)
+VALUES
+(1, 1),  
+(1, 2),  
+(2, 2),  
+(3, 1),  
+(4, 4),  
+(5, 3),  
+(2, 4),  
+(3, 3); 
+
+
+
+
+
+
